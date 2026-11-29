@@ -6,48 +6,64 @@ import modeling.fsmUsers.constants.AccountType;
 import modeling.fsmUsers.constants.UserActiveStatusCode;
 import modeling.fsmUsers.constants.UserStatus;
 import modeling.fsmUsers.constants.UserType;
+import modeling.globalEnums.RecordStatus;
 
 import java.time.LocalDateTime;
 
-@Table(name = "funMarketUsers", schema = "ADMIN")
+@Table(name = "fun_market_users")
 @Entity
 @Data
 public class FSM_Users {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "userId")
+    @Column(name = "user_Id", nullable = false)
     private long id;
-    @Column(name = "userUUID", unique = true)
+
+    @Column(name = "user_UUID", unique = true, nullable = false)
     private String userUuid;
-    @Column(name = "funmarketPolicyID", nullable = false)
-    private String funmarketPolicyId = "POLICY001";
-    @Column(name = "userName", unique = true, nullable = false)
+
+    @Column(name = "funmarket_policy_id", nullable = false)
+    private String funmarketPolicyId;
+
+    @Column(name = "user_name", unique = true, nullable = false)
     private String userName;
+
     @Column(name = "password")
     private String password;
+
     @Column(name = "email", unique = true, nullable = false)
     private String email;
-    @Column(name = "mobileNumber", unique = true, nullable = false)
+
+    @Column(name = "mobile_number", unique = true, nullable = false)
     private Long mobileNumber;
-    @Column(name = "userStatus", length = 20)
+
     @Enumerated(EnumType.STRING)
+    @Column(name = "user_status", length = 20)
     private UserStatus userStatus = UserStatus.ACTIVE;
-    @Column(name = "userType", length = 20)
+
     @Enumerated(EnumType.STRING)
+    @Column(name = "user_type", length = 20)
     private UserType userType = UserType.STOCK_HOLDER;
-    @Column(name = "accountType", length = 20)
+
     @Enumerated(EnumType.STRING)
+    @Column(name = "account_type", length = 20)
     private AccountType accountType = AccountType.FREE_USER;
-    @Column(name = "userActiveStatusCode", length = 5)
+
     @Enumerated(EnumType.STRING)
+    @Column(name = "user_active_status_code", length = 5)
     private UserActiveStatusCode userActiveStatusCode = UserActiveStatusCode.A;
-    @Column(name = "accountOpeningTime")
-    private LocalDateTime accountOpeningTime;
-    @Column(name = "accountClosingDateTime")
+
+    @Column(name = "account_opening_time", nullable = false)
+    private LocalDateTime accountOpeningTime = LocalDateTime.now();
+
+    @Column(name = "account_closing_date_time")
     private LocalDateTime accountClosingDateTime;
-    @Column(name = "recordCreatedOrModifiedDateTime", nullable = false)
-    private LocalDateTime recordCreatedOrModifiedDateTime;
-    @Column(name = "recordStatus", length = 10)
-    private String recordStatus = "ADDED";
+
+    @Column(name = "record_created_or_modified_date_time", nullable = false)
+    private LocalDateTime recordCreatedOrModifiedDateTime = LocalDateTime.now();
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "record_status", length = 10)
+    private RecordStatus recordStatus = RecordStatus.ADDED;
 }

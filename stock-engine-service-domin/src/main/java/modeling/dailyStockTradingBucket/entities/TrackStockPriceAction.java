@@ -17,42 +17,42 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class TrackStockPriceAction {
 
-    @Column(name = "stockPriceActionUUID", unique = true)
+    @Column(name = "stock_price_action_uuid", unique = true, nullable = false, length = 36)
     private String stockPriceActionUUID;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "priceActionID")
+    @Column(name = "price_action_id", nullable = false)
     private Long priceActionID;
 
-    @Column(name = "stockId", nullable = false)
+    @Column(name = "stock_id", nullable = false)
     private Long stockId;
 
-    @Column(name = "stockName")
+    @Column(name = "stock_name", length = 255)
     private String stockName;
 
-    @Column(name = "currentPrice", precision = 15, scale = 2)
+    @Column(name = "current_price", precision = 15, scale = 2)
     private BigDecimal currentPrice;
 
-    @Column(name = "openingPrice", precision = 15, scale = 4)
+    @Column(name = "opening_price", precision = 15, scale = 4)
     private BigDecimal openingPrice;
 
-    @Column(name = "closingPrice", precision = 15, scale = 4)
+    @Column(name = "closing_price", precision = 15, scale = 4)
     private BigDecimal closingPrice;
 
-    @Column(name = "tradingDate")
+    @Column(name = "trading_date")
     private LocalDateTime tradingDate;
 
-    @Column(name = "tradingDay")
+    @Column(name = "trading_day")
     private String tradingDay;
 
-    @Column(name = "updatedDateTime")
+    @Column(name = "updated_date_time")
     private LocalDateTime updatedDateTime;
 
-    @Column(name = "updateDay")
+    @Column(name = "update_day")
     private String updateDay;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "stockId", referencedColumnName = "stockId", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_id", referencedColumnName = "stock_id", insertable = false, updatable = false)
     private FsmStocksBucket fsmStocksBucket;
 }

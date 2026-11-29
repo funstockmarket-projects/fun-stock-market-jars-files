@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor 
 @Builder
 @Entity
-@Table(name = "STOCKEXCHANGE", schema = "ADMIN")
+@Table(name = "STOCKEXCHANGE")
 public class StockExchange {
 
     @Id

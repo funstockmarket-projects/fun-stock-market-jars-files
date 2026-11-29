@@ -9,16 +9,15 @@ import modeling.globalEnums.RecordStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Builder
 @Data
 public class HoldingsDTO {
 
-    public UUID holdingUUID;
+    public String holdingUUID;
     public String userName;
     public TypeOfHoldingsAccount typeOfHoldingsAccount;
-    public int totalStockHoldings;
+    public Long totalStockHoldings;
     public BigDecimal currentValue;
     public BigDecimal totalInvestment;
     public LocalDateTime holdingsOpeningDateAndTime;

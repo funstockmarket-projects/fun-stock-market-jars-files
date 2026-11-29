@@ -16,26 +16,26 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class DailyStockTriggering {
 
-    @Column(name = "stockPriceUpdatedUUID", unique = true, nullable = false)
+    @Column(name = "stock_price_updated_uuid", unique = true, nullable = false, length = 36)
     private String stockPriceUpdatedUUID;
 
     @Id
-    @Column(name = "stockId", nullable = false)
+    @Column(name = "stock_id", nullable = false)
     private Long stockId;
 
-    @Column(name = "stockSymbol", nullable = false)
+    @Column(name = "stock_symbol", nullable = false, length = 255)
     private String stockSymbol;
 
-    @Column(name = "stockExchange", length = 10, nullable = false)
+    @Column(name = "stock_exchange", length = 10, nullable = false)
     private String stockExchange;
 
-    @Column(name = "stockTreadingStartTime", nullable = false)
+    @Column(name = "stock_trading_start_time", nullable = false)
     private LocalDateTime stockTreadingStartTime;
 
-    @Column(name = "stockTreadingEndTime", nullable = false)
+    @Column(name = "stock_trading_end_time", nullable = false)
     private LocalDateTime stockTreadingEndTime;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "stockId", referencedColumnName = "stockId", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_id", referencedColumnName = "stock_id", insertable = false, updatable = false)
     private FsmStocksBucket fsmStocksBucket;
 }

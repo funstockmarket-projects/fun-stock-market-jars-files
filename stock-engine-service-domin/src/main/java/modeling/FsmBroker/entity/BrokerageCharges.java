@@ -16,7 +16,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "brokerageCharges", schema = "ADMIN")
+@Table(name = "brokerageCharges")
 public class BrokerageCharges {
 
     @Id

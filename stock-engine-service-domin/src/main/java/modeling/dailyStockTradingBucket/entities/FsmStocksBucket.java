@@ -21,62 +21,62 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class FsmStocksBucket {
 
-    @Column(name = "stockUuid", unique = true, updatable = false)
+    @Column(name = "stock_uuid", unique = true, nullable = false, length = 36, updatable = false)
     private String stockUuid;
 
     @Id
-    @Column(name = "stockId")
+    @Column(name = "stock_id", nullable = false)
     private Long stockId;
 
-    @Column(name = "stockSymbol", nullable = false)
+    @Column(name = "stock_symbol", nullable = false, length = 255)
     private String stockSymbol;
 
-    @Column(name = "exchangeName", length = 10, nullable = false)
+    @Column(name = "exchange_name", length = 10, nullable = false)
     private String exchangeName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "stockStatus", nullable = false)
-    private PerformanceStatus stockStatus;
+    @Column(name = "stock_status", nullable = false, length = 20)
+    private PerformanceStatus stockStatus = PerformanceStatus.INACTIVE;
 
-    @Column(name = "stockTreadingStartTime", nullable = false)
+    @Column(name = "stock_trading_start_time", nullable = false)
     private LocalDateTime stockTreadingStartTime;
 
-    @Column(name = "stockTreadingEndTime", nullable = false)
+    @Column(name = "stock_trading_end_time", nullable = false)
     private LocalDateTime stockTreadingEndTime;
 
-    @Column(name = "currentTradedDate")
+    @Column(name = "current_traded_date")
     private LocalDateTime currentTradedDate;
 
-    @Column(name = "currentTradedDay")
+    @Column(name = "current_traded_day")
     private String currentTradedDay;
 
-    @Column(name = "lastTradedDate")
+    @Column(name = "last_traded_date")
     private LocalDateTime lastTradedDate;
 
-    @Column(name = "lastTradedDay")
+    @Column(name = "last_traded_day")
     private String lastTradedDay;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "lastTreadingDayPriceStatus")
-    private PriceStatus lastTreadingDayPriceStatus;
+    @Column(name = "last_trading_day_price_status", length = 10)
+    private PriceStatus lastTreadingDayPriceStatus = PriceStatus.UP;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "currenttreadinfDayPriceStatus")
-    private PriceStatus currentTreadinfDayPriceStatus;
+    @Column(name = "current_trading_day_price_status", length = 10)
+    private PriceStatus currentTreadinfDayPriceStatus = PriceStatus.UP;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "recordStatus", nullable = false)
-    private RecordStatus recordStatus;
+    @Column(name = "record_status", nullable = false, length = 10)
+    private RecordStatus recordStatus = RecordStatus.ADDED;
 
-    @Column(name = "recordCreatedOrModifiedDateTime")
+    @Column(name = "record_created_or_modified_date_time")
     private LocalDateTime recordCreatedOrModifiedDateTime;
 
     // Relationships
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "stockId", referencedColumnName = "bucketID", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_id", referencedColumnName = "bucket_id", insertable = false, updatable = false)
     private FSM_StockDetailsBucket stockDetailsBucket;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "exchangeName", referencedColumnName = "exchangeName", insertable = false, updatable = false)
+    @JoinColumn(name = "exchange_name", referencedColumnName = "exchangeName", insertable = false, updatable = false)
     private StockExchange stockExchange;
 }

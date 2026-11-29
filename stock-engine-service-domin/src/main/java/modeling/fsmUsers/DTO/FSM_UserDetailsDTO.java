@@ -8,6 +8,7 @@ import modeling.fsmUsers.constants.AccountType;
 import modeling.fsmUsers.constants.UserActiveStatusCode;
 import modeling.fsmUsers.constants.UserStatus;
 import modeling.fsmUsers.constants.UserType;
+import modeling.globalEnums.RecordStatus;
 
 import java.time.LocalDateTime;
 
@@ -30,5 +31,5 @@ public class FSM_UserDetailsDTO {
     private LocalDateTime accountOpeningTime;
     private LocalDateTime accountClosingDateTime;
     private LocalDateTime recordCreatedOrModifiedDateTime;
-    private String recordStatus;
+    private RecordStatus recordStatus;
 }
