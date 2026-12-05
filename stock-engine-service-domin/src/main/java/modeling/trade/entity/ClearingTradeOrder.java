@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
-@Table(name = "CLEARING_TRADE_ORDER", schema = "ADMIN")
+@Table(name = "clearing_trade_order")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -25,31 +25,31 @@ public class ClearingTradeOrder {
     @Id
     @EqualsAndHashCode.Include
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "CLEARINGID", nullable = false, updatable = false)
+    @Column(name = "clearing_id", nullable = false, updatable = false)
     private Long clearingId;
-    @Column(name = "CLEARINGUUID", nullable = false, unique = true, length = 36, updatable = false)
+    @Column(name = "clearing_uuid", nullable = false, unique = true, length = 36, updatable = false)
     @EqualsAndHashCode.Include
     private String clearingUuid;
-    @Column(name = "ACCOUNTID", nullable = false)
+    @Column(name = "account_id", nullable = false)
     private Long accountId;
-    @Column(name = "CLEARINGSTATUSCODE", nullable = false, length = 10)
+    @Column(name = "clearing_status_code", nullable = false, length = 10)
     @Enumerated(EnumType.STRING)
-    private ProcessingStatus clearingStatusCode;
+    private ProcessingStatus clearingStatusCode = ProcessingStatus.INPROGRESS;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "TRADEORDERID", nullable = false)
+    @JoinColumn(name = "trade_order_id", nullable = false)
     private TradeOrder tradeOrder;
-    @Column(name = "CLEARINGMESSAGE", nullable = false, length = 255)
+    @Column(name = "clearing_message", nullable = false, length = 255)
     private String clearingMessage = " ";
     @Enumerated(EnumType.STRING)
-    @Column(name = "ISREJECTEDTRADE", nullable = false, length = 1)
-    private YesOrNoStatusFlag isRejectedTrade;
+    @Column(name = "is_rejected_trade", nullable = false, length = 1)
+    private YesOrNoStatusFlag isRejectedTrade = YesOrNoStatusFlag.N;
     @Enumerated(EnumType.STRING)
-    @Column(name = "RECORDSTATUS", nullable = false, length = 10)
-    private RecordStatus recordStatus;
-    @Column(name = "RECORDCREATEDORMODIFIEDDATETIME", insertable = false, updatable = false)
+    @Column(name = "record_status", length = 10)
+    private RecordStatus recordStatus = RecordStatus.ADDED;
+    @Column(name = "record_created_or_modified_date_time", insertable = false, updatable = false)
     private LocalDateTime recordCreatedOrModifiedDateTime;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ACCOUNTID", referencedColumnName = "USERID", insertable = false, updatable = false)
+    @JoinColumn(name = "account_id", referencedColumnName = "user_Id", insertable = false, updatable = false)
     @JsonIgnore 
     private FSM_Users fsmUsers;
 }

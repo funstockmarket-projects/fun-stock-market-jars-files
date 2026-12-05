@@ -17,6 +17,8 @@ public record FileInformation(
     @Id
     String fileInformationUuid,
     String fileName,
+    String fromBranchName,
+    String toBranchName,
     String fileType,
     Long fileSize,
     String fileUri,

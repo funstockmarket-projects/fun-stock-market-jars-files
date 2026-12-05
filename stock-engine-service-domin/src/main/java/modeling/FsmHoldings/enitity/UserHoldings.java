@@ -11,46 +11,59 @@ import modeling.globalEnums.YesOrNoStatusFlag;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Getter
 @Setter
 @Entity
-@Table(name = "holdings", schema = "ADMIN")
+@Table(name = "holdings")
 public class UserHoldings {
 
     @Id
     @Column(name = "holdings_userId", nullable = false)
     private Long id;
-    @Column(name = "holdings_UUID", nullable = false)
-    private UUID holdingUUID;
-    @Column(name= "userName",nullable = false)
+
+    @Column(name = "holdings_UUID", unique = true)
+    private String holdingUUID;
+
+    @Column(name = "user_name", nullable = false)
     private String userName;
-    @Column(name = "typeOfHoldingsAccount", nullable = false)
+
     @Enumerated(EnumType.STRING)
-    private TypeOfHoldingsAccount typeOfHoldingsAccount;
-    @Column(name = "totalStockHoldings", nullable = false)
-    private int totalStockHoldings;
-    @Column(name = "currentValue", nullable = false)
-    private BigDecimal currentValue;
-    @Column(name = "stockSymbol", nullable = false)
+    @Column(name = "type_of_holdings_account", length = 30)
+    private TypeOfHoldingsAccount typeOfHoldingsAccount = TypeOfHoldingsAccount.NORMAL_ACCOUNT;
+
+    @Column(name = "stock_symbol", length = 10)
     private String stockSymbol;
-    @Column(name="stockTradingStatus", nullable = false)
+
+    @Column(name = "total_stock_holdings")
+    private Long totalStockHoldings = 0L;
+
+    @Column(name = "total_investment", precision = 10, scale = 4)
+    private BigDecimal totalInvestment = BigDecimal.ZERO;
+
+    @Column(name = "current_value", precision = 10, scale = 4)
+    private BigDecimal currentValue = BigDecimal.ZERO;
+
     @Enumerated(EnumType.STRING)
-    private YesOrNoStatusFlag stockTradingStatus;
-    @Column(name = "totalInvestment", nullable = false)
-    private BigDecimal totalInvestment;
-    @Column(name = "holdingsOpeningDateAndTime", nullable = false)
-    private LocalDateTime holdingsOpeningDateAndTime;
-    @Column(name = "holdingsActiveStatusCode", nullable = false)
+    @Column(name = "stock_trading_status", length = 20)
+    private YesOrNoStatusFlag stockTradingStatus = YesOrNoStatusFlag.Y;
+
+    @Column(name = "holdings_opening_date_and_time")
+    private LocalDateTime holdingsOpeningDateAndTime = LocalDateTime.now();
+
     @Enumerated(EnumType.STRING)
-    private PerformanceStatus accountStatus;
-    @Column(name = "recordCreatedOrModifiedDateTime",nullable = false)
-    private LocalDateTime recordCreatedOrModifiedDateTime;
-    @Column(name = "recordStatus", nullable = false)
+    @Column(name = "holdings_active_status_code", length = 20)
+    private PerformanceStatus accountStatus = PerformanceStatus.ACTIVE;
+
+    @Column(name = "record_created_or_modified_date_time")
+    private LocalDateTime recordCreatedOrModifiedDateTime = LocalDateTime.now();
+
     @Enumerated(EnumType.STRING)
-    private RecordStatus recordStatus;
+    @Column(name = "record_status", length = 10)
+    private RecordStatus recordStatus = RecordStatus.ADDED;
+
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "holdings_userId", referencedColumnName = "userId",  insertable = false, updatable = false)
+    @JoinColumn(name = "holdings_userId", referencedColumnName = "user_Id", insertable = false, updatable = false,
+            foreignKey = @ForeignKey(name = "fk_holdings_user"))
     private FSM_Users users;
 }

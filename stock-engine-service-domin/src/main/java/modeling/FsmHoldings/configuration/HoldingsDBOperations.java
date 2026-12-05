@@ -10,7 +10,6 @@ import unExpectedEventHandling.StockEngineUnExpectedEventHandling;
 
 import java.util.Collection;
 import java.util.Optional;
-import java.util.UUID;
 
 public class HoldingsDBOperations implements DBOperations<HoldingsDTO, Object, Object> {
 
@@ -65,13 +64,12 @@ public class HoldingsDBOperations implements DBOperations<HoldingsDTO, Object, O
            return Optional.of(DomainMapping.holdingsMapping(map));
         }
 
-        if(o instanceof UUID){
-            UserHoldings map=  holdingsRepository.findByHoldingUUID((UUID) o).get();
-            return Optional.of(DomainMapping.holdingsMapping(map));
-        }
-        if(o instanceof String){
-            UserHoldings map=  holdingsRepository.findByUserName((String) o).get();
-            return Optional.of(DomainMapping.holdingsMapping(map));
+        if(o instanceof String value){
+            Optional<UserHoldings> holding = holdingsRepository.findByHoldingUUID(value);
+            if (holding.isEmpty()) {
+                holding = holdingsRepository.findByUserName(value);
+            }
+            return holding.map(DomainMapping::holdingsMapping);
         }
         throw new StockEngineUnExpectedEventHandling("Cannot process the parameter..");
     }

@@ -24,7 +24,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 @Entity
-@Table(name = "TRADE_ORDERS", schema = "ADMIN")
+@Table(name = "trade_orders")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -34,82 +34,82 @@ public class TradeOrder {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ORDERID", nullable = false, updatable = false)
+    @Column(name = "order_id", nullable = false, updatable = false)
     @EqualsAndHashCode.Include
     private Long orderId;
-    @Column(name = "ORDERUUID", nullable = false, unique = true, length = 255, updatable = false)
+    @Column(name = "order_uuid", nullable = false, unique = true, length = 36, updatable = false)
     @EqualsAndHashCode.Include
     private String orderUuid;
-    @Column(name = "USERID", nullable = false)
+    @Column(name = "user_id", nullable = false)
     private Long userId;
-    @Column(name = "EXCHANGEID", nullable = false, length = 10)
+    @Column(name = "exchange_id", nullable = false)
     private Long exchangeId;
-    @Column(name = "STOCKBUCKETIDINFSM")
+    @Column(name = "stock_bucket_id_in_fsm")
     private Long stockBucketIdInFsm;
-    @Column(name = "STOCKSYMBOL", nullable = false, length = 50)
+    @Column(name = "stock_symbol", nullable = false, length = 50)
     private String stockSymbol;
-    @Column(name = "QUANTITY", nullable = false)
+    @Column(name = "quantity", nullable = false)
     private Long quantity = 0L;
-    @Column(name = "TRADEAT", precision = 15, scale = 2, nullable = false)
+    @Column(name = "trade_at", precision = 15, scale = 2, nullable = false)
     private BigDecimal tradeAt = BigDecimal.ZERO;
-    @Column(name = "BROKERID", nullable = false, length = 255)
+    @Column(name = "broker_id", nullable = false)
     private Long brokerId;
     @Enumerated(EnumType.STRING)
-    @Column(name = "ORDERWINDOW", nullable = false, length = 10)
+    @Column(name = "order_window", nullable = false, length = 10)
     private OrderWindow orderWindow;
-    @Column(name = "ORGINALTRADEORDERUUID")
+    @Column(name = "original_trade_order_uuid", length = 36)
     private String orginalTradeOrderUUID;
     @Enumerated(EnumType.STRING)
-    @Column(name = "TRADEORDERTYPE", nullable = false, length = 10)
-    private TradeOrderType tradeOrderType;
+    @Column(name = "trade_order_type", nullable = false, length = 10)
+    private TradeOrderType tradeOrderType = TradeOrderType.OBSERVABLE;
     @Enumerated(EnumType.STRING)
-    @Column(name = "TRADECLEARINGPROCESSDONE", length = 1)
-    private YesOrNoStatusFlag tradeClearingProcessDone;
-    @Column(name = "TRADEORDERBUSINESSDATETIME")
-    private LocalDateTime tradeOrderBusinessDateTime;
-    @Column(name = "TRADEORDERDATEINBROKERACCOUNT")
-    private LocalDateTime tradeOrderDateInBrokerAccount;
-    @Column(name = "FSMTRADEORDERREGESTERDATETIME")
-    private LocalDateTime fsmTradeOrderRegesterDateTime;
+    @Column(name = "trade_clearing_process_done", length = 1)
+    private YesOrNoStatusFlag tradeClearingProcessDone = YesOrNoStatusFlag.N;
+    @Column(name = "trade_order_business_date_time")
+    private LocalDateTime tradeOrderBusinessDateTime = LocalDateTime.now();
+    @Column(name = "trade_order_date_in_broker_account")
+    private LocalDateTime tradeOrderDateInBrokerAccount = LocalDateTime.now();
+    @Column(name = "fsm_trade_order_register_date_time")
+    private LocalDateTime fsmTradeOrderRegesterDateTime = LocalDateTime.now();
     @Enumerated(EnumType.STRING)
-    @Column(name = "TRADEORDERSTATUSINORIGINALBROKERACCOUNT", nullable = false, length = 20)
-    private OrderStatus tradeOrderStatusInOriginalBrokerAccount;
+    @Column(name = "trade_order_status_in_original_broker_account", nullable = false, length = 20)
+    private OrderStatus tradeOrderStatusInOriginalBrokerAccount = OrderStatus.PENDING;
     @Enumerated(EnumType.STRING)
-    @Column(name = "TRADEORDERSTATUSINFSMACCOUNT", length = 20)
+    @Column(name = "trade_order_status_in_fsm_account", length = 20)
     private OrderStatus tradeOrderStatusInFsmAccount = OrderStatus.PENDING;
     @Enumerated(EnumType.STRING)
-    @Column(name = "STOCKDETAILSAVALIBILITYINFSM", length = 20)
+    @Column(name = "stock_details_availability_in_fsm", length = 20)
     private StockAvailability stockDetailsAvalibilityInFsm = StockAvailability.UNAVALIBLE;
     @Enumerated(EnumType.STRING)
-    @Column(name = "STOCKAPPROVEDSTATUSINFSM", length = 20)
-    private PerformanceStatus stockApprovedStatusInFsm;
-    @Column(name = "FSMSTOCKDESCRIPTION", length = 255)
+    @Column(name = "stock_approved_status_in_fsm", length = 20)
+    private PerformanceStatus stockApprovedStatusInFsm = PerformanceStatus.PENDING;
+    @Column(name = "fsm_stock_description", length = 255)
     private String fsmStockDescription;
     @Enumerated(EnumType.STRING)
-    @Column(name = "RECORDSTATUS", length = 10, insertable = false, updatable = false)
-    private RecordStatus recordStatus;
-    @Column(name = "RECORDCREATEDORMODIFIEDDATETIME", insertable = false, updatable = false)
+    @Column(name = "record_status", length = 10, nullable = false)
+    private RecordStatus recordStatus = RecordStatus.ADDED;
+    @Column(name = "record_created_or_modified_date_time", insertable = false, updatable = false)
     private LocalDateTime recordCreatedOrModifiedDateTime;
-    @Column(name="CLEARINGBUSINESSDATE")
-    private LocalDateTime clearingBusinessDate;
+    @Column(name = "clearing_business_date")
+    private LocalDateTime clearingBusinessDate = LocalDateTime.now();
     @JsonManagedReference 
     @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn(name = "EXCHANGEID", referencedColumnName = "EXCHANGEID", insertable = false, updatable = false)
+    @JoinColumn(name = "exchange_id", referencedColumnName = "exchangeId", insertable = false, updatable = false)
     private StockExchange stockExchange;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "USERID", referencedColumnName = "USERID", insertable = false, updatable = false)
+    @JoinColumn(name = "user_id", referencedColumnName = "user_Id", insertable = false, updatable = false)
     @JsonManagedReference  
     private FSM_Users fsmUsers;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "BROKERID", referencedColumnName = "BROKERID", insertable = false, updatable = false)
+    @JoinColumn(name = "broker_id", referencedColumnName = "brokerId", insertable = false, updatable = false)
     @JsonManagedReference 
     private Broker broker;
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "TRADEORDERID")  
+    @JoinColumn(name = "trade_order_id")
     @JsonManagedReference 
     private List<ClearingTradeOrder> clearingTradeOrder;
     @OneToOne (fetch = FetchType.LAZY)
-    @JoinColumn(name = "STOCKBUCKETIDINFSM", referencedColumnName = "BUCKETID", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_bucket_id_in_fsm", referencedColumnName = "bucketId", insertable = false, updatable = false)
     @JsonManagedReference
     private FSM_StockDetailsBucket stockDetailsBucket;
 

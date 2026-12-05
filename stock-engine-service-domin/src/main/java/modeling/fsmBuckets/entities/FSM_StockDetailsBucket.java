@@ -29,147 +29,147 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "FSM_STOCK_BUCKET", uniqueConstraints = {
-    @UniqueConstraint(columnNames = {"STOCKSYMBOL", "EXCHANGENAME"}, name = "uq_stock_exchange")
-}, schema = "ADMIN")
+@Table(name = "fsm_stock_bucket", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"stock_symbol", "exchange_name"}, name = "uq_sb_symbol_exchange")
+})
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class FSM_StockDetailsBucket {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "BUCKETID", nullable = false, updatable = false)
+    @Column(name = "bucket_id", nullable = false, updatable = false)
     @EqualsAndHashCode.Include
     private Long bucketId;
 
-    @Column(name = "BUCKETUUID", nullable = false, unique = true, length = 255)
+    @Column(name = "bucket_uuid", nullable = false, unique = true, length = 36)
     @EqualsAndHashCode.Include
     private String bucketUuid;
 
-    @Column(name= "INSTRUMENT_KEY", unique=true)
-    private String instrument_key;
+    @Column(name = "instrument_key", unique = true, length = 255)
+    private String instrument_key = "UNKNOWN";
 
-    @Column(name = "STOCKSYMBOL", nullable = false, length = 50)
+    @Column(name = "stock_symbol", nullable = false, length = 255)
     private String stockSymbol;
 
-    @Column(name = "STOCKNAME", length=50)
-    private String stockName;
+    @Column(name = "stock_name", length = 255)
+    private String stockName = "UNKNOWN";
 
     // Fixed: Database schema defines exchangeName as VARCHAR2(10), not Long
-    @Column(name = "EXCHANGENAME", nullable = false, length = 10)
+    @Column(name = "exchange_name", nullable = false, length = 10)
     private String exchangeName;
 
-    @Column(name = "FSMSTOCKIDENTIFICATION", length = 87, unique = true, insertable = false, updatable = false)
+    @Column(name = "fsm_stock_identification", length = 87, unique = true, insertable = false, updatable = false)
     private String fsmStockIdentification;
 
     // Writable scalar foreign key IDs (Direct input supported)
-    @Column(name = "STOCKADDEDTHROUGHUSERID", nullable = false)
+    @Column(name = "stock_added_through_user_id", nullable = false)
     private Long stockAddedThroughUserId;
 
-    @Column(name = "STOCKREGISTERWITHTRADEORDERID", nullable = false, unique = true)
+    @Column(name = "stock_register_with_trade_order_id", nullable = false, unique = true)
     private Long stockRegisterWithTradeOrderId;
 
-    @Column(name = "ISSTOCKFOUNDINGLOBALMARKET", length = 1)
+    @Column(name = "is_stock_found_in_global_market", length = 1)
     @Enumerated(EnumType.STRING)
-    private YesOrNoStatusFlag isStockFoundInGlobalMarket;
+    private YesOrNoStatusFlag isStockFoundInGlobalMarket = YesOrNoStatusFlag.N;
 
-    @Column(name = "LISTEDDATEINFSM")
+    @Column(name = "listed_date_in_fsm")
     private LocalDateTime listedDateInFsm;
 
-    @Column(name = "LISTEDDAYINFSM", length = 9)
+    @Column(name = "listed_day_in_fsm", length = 9)
     @Enumerated(EnumType.STRING)
     private DayOfWeek listedDayInFsm;
 
-    @Column(name = "FSMSTOCKPROCESSEDDATETIME", insertable = false)
+    @Column(name = "fsm_stock_processed_date_time", insertable = false)
     private LocalDateTime fsmStockProcessedDateTime;
 
-    @Column(name = "FSMSTOCKPROCESSEDDAY", length = 9, insertable = false)
+    @Column(name = "fsm_stock_processed_day", length = 9, insertable = false)
     @Enumerated(EnumType.STRING)
     private DayOfWeek fsmStockProcessedDay;
 
-    @Column(name = "STOCKTRADINGSTARTTIME", nullable = false)
+    @Column(name = "stock_trading_start_time", nullable = false)
     private LocalDateTime stockTradingStartTime;
 
-    @Column(name = "STOCKTRADINGENDTIME", nullable = false)
+    @Column(name = "stock_trading_end_time", nullable = false)
     private LocalDateTime stockTradingEndTime;
 
-    @Column(name = "CAPTYPE", nullable = false, length = 5)
+    @Column(name = "cap_type", nullable = false, length = 5)
     @Enumerated(EnumType.STRING)
-    private CapType capType;
+    private CapType capType = CapType.SMALL;
 
-    @Column(name = "PROCESSINGSTATUS", length = 10)
+    @Column(name = "processing_status", length = 10)
     @Enumerated(EnumType.STRING)
-    private ProcessingStatus processingStatus;
+    private ProcessingStatus processingStatus = ProcessingStatus.INPROGRESS;
 
-    @Column(name = "ISSTOCKSTATUSINMARKET", length = 9)
+    @Column(name = "is_stock_status_in_market", length = 9)
     @Enumerated(EnumType.STRING)
-    private StockStatusInMarket isStockStatusInMarket;
+    private StockStatusInMarket isStockStatusInMarket = StockStatusInMarket.LISTED;
 
-    @Column(name = "STOCKSTATUSINFSM", length = 9)
+    @Column(name = "stock_status_in_fsm", length = 9)
     @Enumerated(EnumType.STRING)
-    private PerformanceStatus stockStatusInFsm;
+    private PerformanceStatus stockStatusInFsm = PerformanceStatus.INACTIVE;
 
-    @Column(name = "ISSTOCKDELISTEDMARKET", length = 9)
+    @Column(name = "is_stock_delisted_market", length = 9)
     @Enumerated(EnumType.STRING)
-    private StockStatusInMarket isStockDelistedMarket;
+    private StockStatusInMarket isStockDelistedMarket = StockStatusInMarket.DLISTED;
 
-    @Column(name = "TRADINGSTATUS", length = 9)
+    @Column(name = "trading_status", length = 9)
     @Enumerated(EnumType.STRING)
-    private PerformanceStatus tradingStatus;
+    private PerformanceStatus tradingStatus = PerformanceStatus.INACTIVE;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "STOCKDETAILSAVALIBILITYFROMBROKER", length = 20)
+    @Column(name = "stock_details_availability_from_broker", length = 20)
     private StockAvailability stockDetailsAvalibilityFromBroker = StockAvailability.UNAVALIBLE;
 
-    @Column(name = "STOCKAPPROVALSTATUS", length = 10)
+    @Column(name = "stock_approval_status", length = 10)
     @Enumerated(EnumType.STRING)
-    private ProcessingStatus stockApprovalStatus;
+    private ProcessingStatus stockApprovalStatus = ProcessingStatus.INPROGRESS;
 
-    @Column(name = "STOCKAPPROVEDBYADMINID")
+    @Column(name = "stock_approved_by_admin_id")
     private Long stockApprovedByAdminId;
 
-    @Column(name = "STOCKAPPROVEDDATETIME")
+    @Column(name = "stock_approved_date_time")
     private LocalDateTime stockApprovedDateTime;
 
-    @Column(name = "STOCKREJECTEDBYADMINID")
+    @Column(name = "stock_rejected_by_admin_id")
     private Long stockRejectedByAdminId;
 
-    @Column(name = "STOCKREJECTEDDATETIME")
+    @Column(name = "stock_rejected_date_time")
     private LocalDateTime stockRejectedDateTime;
 
-    @Column(name = "STOCKREJECTIONREASON", length = 255)
+    @Column(name = "stock_rejection_reason", length = 255)
     private String stockRejectionReason;
 
-    @Column(name = "RECORDCREATIONORMODIFIEDDATETIME", insertable = false, updatable = false)
+    @Column(name = "record_creation_or_modified_date_time", insertable = false, updatable = false)
     private LocalDateTime recordCreationOrModifiedDateTime;
 
-    @Column(name = "RECORDSTATUS", length = 10, insertable = false, updatable = false)
+    @Column(name = "record_status", length = 10)
     @Enumerated(EnumType.STRING)
-    private RecordStatus recordStatus;
+    private RecordStatus recordStatus = RecordStatus.ADDED;
 
     // --- Read-Only Relationships (Avoids write conflicts while allowing object navigation) ---
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "STOCKADDEDTHROUGHUSERID", referencedColumnName = "USERID", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_added_through_user_id", referencedColumnName = "user_Id", insertable = false, updatable = false)
     @JsonIgnore 
     private FSM_Users fsmUsers;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "STOCKAPPROVEDBYADMINID", referencedColumnName = "USERID", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_approved_by_admin_id", referencedColumnName = "user_Id", insertable = false, updatable = false)
     @JsonIgnore
     private FSM_Users stockApprovalAdminDetails;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "STOCKREJECTEDBYADMINID", referencedColumnName = "USERID", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_rejected_by_admin_id", referencedColumnName = "user_Id", insertable = false, updatable = false)
     @JsonIgnore
     private FSM_Users stockRejectionAdminDetails;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "STOCKREGISTERWITHTRADEORDERID", referencedColumnName = "ORDERID", insertable = false, updatable = false)
+    @JoinColumn(name = "stock_register_with_trade_order_id", referencedColumnName = "order_id", insertable = false, updatable = false)
     @JsonIgnore
     private TradeOrder tradeOrder;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "EXCHANGENAME", referencedColumnName = "EXCHANGENAME", insertable = false, updatable = false)
+    @JoinColumn(name = "exchange_name", referencedColumnName = "exchangeName", insertable = false, updatable = false)
     @JsonIgnore 
     private StockExchange stockExchange;
 }

@@ -15,7 +15,7 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "broker", schema = "ADMIN")
+@Table(name = "broker")
 public class Broker {
 
     @Id
