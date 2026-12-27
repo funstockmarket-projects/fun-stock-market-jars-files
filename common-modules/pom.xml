@@ -21,6 +21,7 @@
         <!-- Aligned with your app's parent version -->
         <spring-boot.version>4.0.5</spring-boot.version>
         <lombok.version>1.18.34</lombok.version>
+        <resilience4j.version>1.7.1</resilience4j.version>
     </properties>
 
     <dependencyManagement>
@@ -59,6 +60,19 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jackson</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-retry</artifactId>
+            <version>${resilience4j.version}</version>
         </dependency>
 
         <dependency>

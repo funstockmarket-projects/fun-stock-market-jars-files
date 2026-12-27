@@ -32,13 +32,13 @@ public class Notification {
             return NotificationsStatusCodes.SEND;
 
         } catch (FunMarketException e) {
-            log.warn("Notification Failed [Thread: {}, Type: {}]: {}",
-                    Thread.currentThread().getName(), notificationType, e.getMessage());
+            log.warn("Notification Failed [Thread: {}, Type: {}]",
+                    Thread.currentThread().getName(), notificationType);
             return NotificationsStatusCodes.FAILED;
 
         } catch (Exception e) {
-            log.error("Unexpected error sending notification [Thread: {}]: {}",
-                    Thread.currentThread().getName(), e.getMessage(), e);
+            log.error("Unexpected error sending notification [Thread: {}, Type: {}]",
+                    Thread.currentThread().getName(), notificationType);
             return NotificationsStatusCodes.FAILED;
         }
     }

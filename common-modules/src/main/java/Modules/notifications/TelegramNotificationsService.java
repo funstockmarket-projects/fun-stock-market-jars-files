@@ -52,14 +52,14 @@ public class TelegramNotificationsService {
         log.info("initiating telegram notification dispatch. Validating the message");
 
         if (message == null || message.isBlank() || message.length() < 10) {
-            log.info("Invalid message: {}", message);
+            log.info("Invalid Telegram message [outcome=invalid_message]");
             return NotificationsStatusCodes.INVALID_MESSAGE;
         }
 
         String urlString = prepareUri(botUri, token, chatId, message);
 
         if (urlString == null || urlString.isBlank()) {
-            log.warn("telegram uri failed uri: {}", urlString);
+            log.warn("Telegram URI preparation failed [outcome=uri_failed]");
             return NotificationsStatusCodes.URI_FAILED;
         }
 
@@ -70,7 +70,7 @@ public class TelegramNotificationsService {
 
 
         if (botUri == null || botUri.isBlank() || token == null || token.isBlank() || chatId == null || chatId.isBlank()) {
-            log.info("Telegram preparing with: botUri: {}, token: {}, chatId: {}, Invalid telegram Uri String", botUri, token, chatId);
+            log.info("Telegram URI configuration is incomplete [outcome=uri_failed]");
             return null;
         }
         return botUri.concat(token)
