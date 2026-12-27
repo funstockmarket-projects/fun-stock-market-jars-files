@@ -27,6 +27,21 @@ public class CommonServicesConfig {
     @Value("${spring.mail.from:}")
     private String mailFrom;
 
+    @Value("${spring.mail.properties.mail.smtp.auth:true}")
+    private boolean smtpAuth;
+
+    @Value("${spring.mail.properties.mail.smtp.starttls.enable:true}")
+    private boolean smtpStartTlsEnabled;
+
+    @Value("${spring.mail.properties.mail.smtp.connectiontimeout:5000}")
+    private int smtpConnectionTimeout;
+
+    @Value("${spring.mail.properties.mail.smtp.timeout:5000}")
+    private int smtpTimeout;
+
+    @Value("${spring.mail.properties.mail.smtp.writetimeout:5000}")
+    private int smtpWriteTimeout;
+
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
@@ -47,11 +62,12 @@ public class CommonServicesConfig {
 
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.starttls.required", "true");
-        props.put("mail.smtp.connectiontimeout", "5000");
-        props.put("mail.smtp.timeout", "5000");
+        props.put("mail.smtp.auth", smtpAuth);
+        props.put("mail.smtp.starttls.enable", smtpStartTlsEnabled);
+        props.put("mail.smtp.starttls.required", smtpStartTlsEnabled);
+        props.put("mail.smtp.connectiontimeout", smtpConnectionTimeout);
+        props.put("mail.smtp.timeout", smtpTimeout);
+        props.put("mail.smtp.writetimeout", smtpWriteTimeout);
         props.put("mail.smtp.ssl.trust", mailHost);
 
         if (mailFrom != null && !mailFrom.isBlank()) {
@@ -61,6 +77,7 @@ public class CommonServicesConfig {
         if (mailPort == 465) {
             props.put("mail.smtp.ssl.enable", "true");
             props.put("mail.smtp.starttls.enable", "false");
+            props.put("mail.smtp.starttls.required", "false");
         }
 
         return mailSender;
