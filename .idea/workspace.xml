@@ -5,13 +5,290 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7ba5cb9e-cbd4-4115-b421-29d71f43612e" name="Changes" comment="implemented features and versions are updated">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/service/FileInformationProcessingEng.java" beforeDir="false" afterPath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/service/FileInformationProcessingEng.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/fileInformationBO/FileInformationBO.java" beforeDir="false" afterPath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/fileInformationBO/FileInformationBO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/mapper/FileInformationMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/mapper/FileInformationMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/models/FileInformation.java" beforeDir="false" afterPath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/models/FileInformation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/common-modules/copilot_email_consumer_prompt.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailNotificationConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailNotificationConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplate.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplateNotificationProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplateNotificationProcessor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplateRenderer.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplateRenderer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplateService.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/EmailTemplateService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/NotificationConsumerConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/NotificationConsumerConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/RecentSentMessageCache.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/RecentSentMessageCache.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/RestTemplateEmailTemplateApi.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/main/java/Modules/notifications/consumer/RestTemplateEmailTemplateApi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-modules/src/test/java/Modules/notifications/consumer/EmailTemplateRendererTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-modules/src/test/java/Modules/notifications/consumer/EmailTemplateRendererTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/.idea/copilot.data.migration.ask2agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/FunMarketStockBroker/operations/FunMarketAddBroker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/FunMarketStockBroker/operations/FunMarketBrokerOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/FunMarketStockBroker/operations/FunMarketBrokerService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/FunMarketStockBroker/operations/FunMarketModifyBroker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/FunMarketStockBroker/operations/FunMarketRemoveBroker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/FunMarketUtils/Utils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/Exception/FileErrorContextException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/Operations/FunMarketClearingOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/Operations/FunMarketFileClearing.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/FileValidationService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/CheckFileData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/CheckFileNamePattern.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/FileModification.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/FileTimePeriod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/FileValidationAbstractService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/IsHolidayFileOnDailyFolder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/clearingEngine/validation/fileOperations/FileNameToDateConversion.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketClearing/constants/FileValidationStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketExceptions/FunMarketException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/operations/FileInformationOperationsManagerBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/operations/FunMarketModifyFileInformation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/operations/FunMarketSaveFileInformationBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/service/FileInformationProcessingEng.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/service/dataFeeding/BuildNewFileInformation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/service/dataFeeding/HandleModifiedFile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketFileInformation/service/dataFeeding/ProcessedFileInformation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketMarketHolidayCalender/operations/HolidayCalendarServiceEng.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketStockDetails/FunMarketModifyFileDetails.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketStockDetails/FunMarketRemoveFileDetails.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketStockDetails/FunMarketSaveFileDetails.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketStockDetails/FunMarketStockDetailsOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/main/java/funMarketStockDetails/Response.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/TestFileMetaData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/fileClearingTest/CheckFileDataTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/fileClearingTest/CheckFilePatternTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/fileClearingTest/FileModificationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/fileInformationModifyTest/FunMarketModifyFileInformationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/fileInformationProcessingEngTest/FileInformationProcessingEngTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-broker/src/test/java/funMarketFileDetailsTest/fileInformationSaveTest/FunMarketSaveFileInformationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/.idea/copilot.data.migration.ask2agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/brokerBO/BrokerBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/clearing/FileClearingBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/fileInformationBO/FileInformationBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/holdingsBO/HoldingsBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/holdingsBO/TradeOrderBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/marketHolidayCalender/HolidayCalendarBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/stockDetailsBO/FileMetadataBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/stockDetailsBO/StockDetailsBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/stockEngineMapping/authBO/brokerTokenEntityBO/BrokerAccessTokenBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/stockEngineMapping/authBO/constantsBO/RecordStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/businessObject/stockEngineMapping/authBO/constantsBO/TokenStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/AnswerBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/BrokerStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/BrokerTypeBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/DaysBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/DepositoryBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/ErrorCodesBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/MarketEventsBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/OrderCategoryBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/OrderStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/OrderWindowBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/ProcessingStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/RecordStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/SectorBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/StockExchangeBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/StockStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/funmarket-sd-mapper/src/main/java/com/fsm/domainsMapping/constantsBO/TradingStatusBO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.classpath" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/compiler.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/copilot.data.migration.ask2agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/git-reader.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/jarRepositories.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.mvn/jvm.config" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.mvn/maven.config" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.project" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.settings/org.eclipse.core.resources.prefs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.settings/org.eclipse.jdt.apt.core.prefs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.settings/org.eclipse.jdt.core.prefs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.settings/org.eclipse.m2e.core.prefs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/.settings/org.springframework.ide.eclipse.prefs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/src/main/java/org/app/gitReader/GitReader/apiRetrivels/DataRetrieve.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/src/main/java/org/app/gitReader/GitReader/gitRetrivels/AllEventsRetrieval.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/src/main/java/org/app/gitReader/GitReader/gitRetrivels/CommonRetrievals.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/src/main/java/org/app/gitReader/GitReader/helper/helperConstants.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/src/main/java/org/app/gitReader/GitReader/model/GitResponseData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/git-reader/src/main/resources/market_gitURI.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/compiler.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/copilot.data.migration.agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/copilot.data.migration.ask.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/copilot.data.migration.ask2agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/copilot.data.migration.edit.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/jarRepositories.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/broketOperations/FunMarketBrokerRemoveMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/broketOperations/FunMarketBrokerRetrievalMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/broketOperations/FunMarketBrokerRetrievals.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/broketOperations/FunMarketDeleteFunMarketBroker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/broketOperations/FunMarketSaveBroker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/broketOperations/FunMarketSaveBrokerOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/constants/BrokerStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/constants/BrokerType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/constants/Depository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/constants/Sector.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/mapper/BrokerMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/models/Broker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/broker/repository/BrokerRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/enums/ErrorCodes.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/mapper/FileClearingMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/models/FileClearing.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/operations/FileClearingRetrievalMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/operations/FileClearingSaveOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/operations/FunMarketFileClearingRetrievals.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/operations/FunMarketSaveFileClearing.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/repository/FileClearingRepo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/clearing/service/FileClearingDominService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/globalenums/Answer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/globalenums/Days.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/globalenums/MarketEvents.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/globalenums/ProcessingStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/globalenums/RecordStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/constants/OrderCategory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/constants/OrderStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/constants/OrderWindow.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/constants/StockExchange.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/constants/TradingStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/holdingsOperations/HoldingsServiceOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/mapper/HoldingsMapping.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/mapper/TradeOrderMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/model/Holdings.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/model/TradeOrder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/holdings/repository/HoldingsRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/mapper/FileInformationMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/methodes/FileInformationMethod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/models/FileInformation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/operations/FunMarketDeleteFileInformation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/operations/FunMarketFileInformationRemoveMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/operations/FunMarketFileInformationRetrievalMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/operations/FunMarketFileInformationRetrievals.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/operations/FunMarketSaveFileInformation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/operations/FunMarketSaveFileInformationMethod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/information/repository/FileInformationRepo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/mapper/HolidayCalendarMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/models/HolidayCalendar.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/models/constants/ErrorCalendar.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/operations/FunMarketHolidayCalendarRetrievalMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/operations/FunMarketHolidayCalendarRetrievals.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/operations/FunMarketModifyHolidayCalendar.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/operations/FunMarketModifyHolidayCalendarMethod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/operations/FunMarketSaveHolidayCalendar.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/operations/FunMarketSaveHolidayCalendarMethod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/repository/HolidayCalendarRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/marketHolidayCalender/validationService/CalendarValidationService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/constaunts/StockStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/mapper/StockFileDetailsMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/models/FileMetadata.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/operations/FunMarketDeleteStockFileDetails.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/operations/FunMarketSaveStockFileDetails.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/operations/FunMarketSaveStockFileDetailsMethod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/operations/FunMarketStockFileDetailsRemoveMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/operations/FunMarketStockFileDetailsRetrievalMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/operations/FunMarketStockFileDetailsRetrievals.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/market-service-domin/src/main/java/com/fsm/domins/stockDetails/repository/MarketFileDataRepo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/compiler.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/copilot.data.migration.ask2agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/jarRepositories.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/.vscode/settings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/DTOMapping/DomainMapping.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/DTO/BrokerDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/DTO/BrokerageChargesDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/configuration/BrokerDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/configuration/BrokerRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/configuration/BrokerageChargesDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/configuration/BrokerageChargesRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/entity/Broker.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmBroker/entity/BrokerageCharges.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmHoldings/DTO/HoldingsDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmHoldings/DTO/InsertStockDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmHoldings/configuration/HoldingsDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmHoldings/configuration/HoldingsRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmHoldings/constants/TypeOfHoldingsAccount.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmHoldings/enitity/UserHoldings.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmStockExchange/DTO/StockExchangeDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmStockExchange/configuration/StockExchangeDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmStockExchange/configuration/StockExchangeRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/FsmStockExchange/entity/StockExchange.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/Infra/DBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/auth/brokerTokenEntity/BrokerAccessToken.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/auth/brokerTokenEntity/enums/TokenStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/auth/brokerTokenRepository/BrokerAccessTokenRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/auth/dbServices/AccessTokenDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/auth/mapping/TokenMapping.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/DTO/DailyStockTriggeringDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/DTO/FsmStocksBucketDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/DTO/TrackStockPriceActionDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/configuration/DailyStockTriggeringDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/configuration/DailyStockTriggeringRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/configuration/FsmStocksBucketDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/configuration/FsmStocksBucketRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/configuration/TrackStockPriceActionDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/configuration/TrackStockPriceActionRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/entities/DailyStockTriggering.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/entities/FsmStocksBucket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/entities/TrackStockPriceAction.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/dailyStockTradingBucket/enums/PriceStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmBuckets/DTO/FSM_StockDetailsBucketDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmBuckets/DTO/StockDetailsRegestrationRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmBuckets/configuration/StockDetailsBucketDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmBuckets/configuration/StockDetailsBucketRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmBuckets/entities/FSM_StockDetailsBucket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/AdminModifyFSM_UsesDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/FSM_UserChangePasswordDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/FSM_UserDetailsDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/FSM_UserRegistrationDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/FSM_UserRegistrationResponseDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/UserModifyFSM_UsesDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/DTO/UserResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/configuration/FSMUserRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/configuration/FSM_UserDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/constants/AccountType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/constants/UserActiveStatusCode.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/constants/UserStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/constants/UserType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/fsmUsers/userEntity/FSM_Users.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/CapType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/GlobalConstants.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/PerformanceStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/ProcessingStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/RecordStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/StockStatusInMarket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/globalEnums/YesOrNoStatusFlag.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/Configuration/ClearingDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/Configuration/ClearingRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/Configuration/TradeDBOperations.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/Configuration/TradeOrderRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/DTO/ClearingDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/DTO/CommitTradeOrderRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/DTO/TradeOrderDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/constants/OrderStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/constants/OrderWindow.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/constants/QueryVariables.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/constants/StockAvailability.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/constants/TradeOrderType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/entity/ClearingTradeOrder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/modeling/trade/entity/TradeOrder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock-engine-service-domin/src/main/java/unExpectedEventHandling/StockEngineUnExpectedEventHandling.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +301,7 @@
     </persistenceIdMap>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="332" />
+    <option name="cachedIndexableFilesCount" value="348" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -71,24 +348,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;entities&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/All Projects/stocks/fun-stock-market-jars-files&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/All Projects/stocks/fun-stock-market-jars-files",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

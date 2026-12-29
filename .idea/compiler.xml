@@ -6,16 +6,16 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="funmarket-broker" />
-        <module name="funmarket-sd-mapper" />
         <module name="common-modules" />
-        <module name="stock-engine-service-domin" />
-        <module name="market-service-domin" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="funmarket-broker" target="21" />
+      <module name="funmarket-sd-mapper" target="21" />
       <module name="git-reader" target="17" />
+      <module name="market-service-domin" target="21" />
       <module name="stock-analysis" target="21" />
+      <module name="stock-engine-service-domin" target="21" />
     </bytecodeTargetLevel>
   </component>
 </project>

@@ -9,7 +9,11 @@
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/funmarket-broker/pom.xml" />
+        <option value="$PROJECT_DIR$/funmarket-sd-mapper/pom.xml" />
+        <option value="$PROJECT_DIR$/market-service-domin/pom.xml" />
         <option value="$PROJECT_DIR$/stock-analysis/pom.xml" />
+        <option value="$PROJECT_DIR$/stock-engine-service-domin/pom.xml" />
       </set>
     </option>
   </component>

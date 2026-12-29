@@ -30,12 +30,26 @@ public class EmailNotificationConsumer {
     @RabbitListener(queues = "${funmarket.notification.rabbit.queue:notification.queue}",
             containerFactory = "emailNotificationListenerContainerFactory")
     public void receive(Message rawMessage) {
-        String body = new String(rawMessage.getBody(), StandardCharsets.UTF_8);
+        if (rawMessage == null) {
+            log.error("Email notification rejected [outcome=null_message]");
+            throw new AmqpRejectAndDontRequeueException("Email notification rejected");
+        }
+
+        byte[] bodyBytes = rawMessage.getBody();
+        log.info("Email notification received [bodyBytes={}, deliveryTag={}, redelivered={}]",
+                bodyBytes.length,
+                rawMessage.getMessageProperties().getDeliveryTag(),
+                Boolean.TRUE.equals(rawMessage.getMessageProperties().isRedelivered()));
+        String body = new String(bodyBytes, StandardCharsets.UTF_8);
         EmailNotificationMessage message;
         try {
             message = objectMapper.readValue(body, EmailNotificationMessage.class);
+            log.debug("Email notification JSON deserialized [recipientCount={}, dataPresent={}]",
+                    message == null || message.getRecipients() == null ? 0 : message.getRecipients().size(),
+                    message != null && message.getData() != null);
         } catch (JacksonException | IllegalArgumentException exception) {
-            log.warn("Email notification rejected [messageId=unknown, templateType=unknown, outcome=malformed_json]");
+            log.warn("Email notification rejected [messageId=unknown, templateType=unknown, outcome=malformed_json, errorType={}, errorMessage={}]",
+                    exception.getClass().getSimpleName(), exception.getMessage(), exception);
             throw new AmqpRejectAndDontRequeueException("Malformed email notification");
         }
         if (message == null) {
@@ -45,17 +59,20 @@ public class EmailNotificationConsumer {
 
         String messageId = safeMessageId(message.getMessageId());
         String templateType = safeTemplateType(message.getTemplateType());
+        log.info("Email notification processing started [messageId={}, templateType={}, recipientCount={}]",
+                messageId, templateType,
+                message.getRecipients() == null ? 0 : message.getRecipients().size());
         try {
             String outcome = processor.process(message);
             log.info("Email notification [messageId={}, templateType={}, outcome={}]",
                     messageId, templateType, outcome);
         } catch (NotificationProcessingException exception) {
-            log.warn("Email notification rejected [messageId={}, templateType={}, outcome={}]",
-                    messageId, templateType, exception.getOutcome());
+            log.warn("Email notification rejected [messageId={}, templateType={}, outcome={}, errorType={}]",
+                    messageId, templateType, exception.getOutcome(), exception.getClass().getSimpleName(), exception);
             throw new AmqpRejectAndDontRequeueException("Email notification rejected");
         } catch (RuntimeException exception) {
-            log.warn("Email notification rejected [messageId={}, templateType={}, outcome=processing_failed]",
-                    messageId, templateType);
+            log.warn("Email notification rejected [messageId={}, templateType={}, outcome=processing_failed, errorType={}, errorMessage={}]",
+                    messageId, templateType, exception.getClass().getSimpleName(), exception.getMessage(), exception);
             throw new AmqpRejectAndDontRequeueException("Email notification rejected");
         }
     }

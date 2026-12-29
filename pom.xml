@@ -6,23 +6,14 @@
 
     <groupId>funstock.market</groupId>
     <artifactId>fun-stock-market-jars-file</artifactId>
-    <version>1.0.24</version>
+    <version>1.0.25</version>
     <packaging>pom</packaging>
 
     <modules>
-        <module>funmarket-sd-mapper</module>
-        <module>market-service-domin</module>
-        <module>stock-engine-service-domin</module>
         <module>common-modules</module>
-        <module>funmarket-broker</module>
     </modules>
     <properties>
-        <funmarket-sd-mapper>1.0.10</funmarket-sd-mapper>
-        <market-service-domin>1.0.22</market-service-domin>
-        <stock-engine-service-domin>1.0.2</stock-engine-service-domin>
-        <common-version>1.0.28</common-version>
-        <stock-analysis>1.0.22</stock-analysis>
-        <funmarket-broker>1.0.18</funmarket-broker>
+        <common-version>1.0.29</common-version>
     </properties>
 
     <distributionManagement>

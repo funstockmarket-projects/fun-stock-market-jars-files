@@ -7,19 +7,19 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class EmailTemplate {
 
-    private Long id;
+    private String id;
     private String templateType;
     private String subject;
     private String htmlBody;
     private List<String> requiredPlaceholders;
     private boolean active;
-    private Integer version;
+    private Long version;
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -63,11 +63,11 @@ public class EmailTemplate {
         this.active = active;
     }
 
-    public Integer getVersion() {
+    public Long getVersion() {
         return version;
     }
 
-    public void setVersion(Integer version) {
+    public void setVersion(Long version) {
         this.version = version;
     }
 }

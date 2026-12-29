@@ -7,7 +7,7 @@
     <parent>
         <groupId>funstock.market</groupId>
         <artifactId>fun-stock-market-jars-file</artifactId>
-        <version>1.0.24</version>
+        <version>1.0.25</version>
     </parent>
 
     <groupId>modules</groupId>
@@ -26,7 +26,7 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- Spring Boot 4.0.5 Dependency Management BOM -->
+            <!-- Spring Boot 4.0.5 Dependency Management BOM  -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>

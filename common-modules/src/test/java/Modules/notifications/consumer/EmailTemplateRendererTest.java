@@ -19,8 +19,8 @@ class EmailTemplateRendererTest {
         EmailTemplateRenderer.RenderedEmail result = renderer.render(template,
                 Map.of("symbol", "TCS", "name", "<Asha & Co>"));
 
-        assertEquals("Trade TCS", result.getSubject());
-        assertEquals("<p>Hello &lt;Asha &amp; Co&gt;</p>", result.getHtmlBody());
+        assertEquals("Trade TCS", result.subject());
+        assertEquals("<p>Hello &lt;Asha &amp; Co&gt;</p>", result.htmlBody());
     }
 
     @Test
@@ -30,7 +30,7 @@ class EmailTemplateRendererTest {
         EmailTemplateRenderer.RenderedEmail result = renderer.render(template,
                 Map.of("name", "Asha\r\nB"));
 
-        assertEquals("Hello AshaB", result.getSubject());
+        assertEquals("Hello AshaB", result.subject());
     }
 
     @Test
